@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チャットへ移動中…</title>
+<style>
+  body { font-family: sans-serif; margin: 2rem; color: #222; }
+  a { color: #1a73e8; }
+</style>
+</head>
+<body>
+<p id="msg">チャットへ移動しています…</p>
+<p><a id="manual" href="#">自動で移動しない場合はこちら</a></p>
+<script>
+(function () {
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var msg = document.getElementById('msg');
+  var manual = document.getElementById('manual');
+  if (!uuidRe.test(t)) {
+    msg.textContent = 'リンクが正しくありません。';
+    manual.style.display = 'none';
+    return;
+  }
+  var dest = 'hatch://thread/' + t;
+  manual.href = dest;
+  setTimeout(function () { location.href = dest; }, 600);
+})();
+</script>
+</body>
+</html>
