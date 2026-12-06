@@ -3,29 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>チャットへ移動中…</title>
+<title>チャットを開く</title>
 <style>
-  body { font-family: sans-serif; margin: 2rem; color: #222; }
-  a { color: #1a73e8; }
+  body { font-family: sans-serif; margin: 2rem; color: #222; text-align: center; }
+  a.btn {
+    display: block; margin: 2rem auto; padding: 1.2rem 1rem; max-width: 320px;
+    background: #1a73e8; color: #fff; font-size: 1.2rem; font-weight: bold;
+    border-radius: 12px; text-decoration: none;
+  }
 </style>
 </head>
 <body>
 <p id="msg">チャットへ移動しています…</p>
-<p><a id="manual" href="#">自動で移動しない場合はこちら</a></p>
+<a id="open" class="btn" href="#">チャットを開く</a>
 <script>
 (function () {
   var t = new URLSearchParams(location.search).get('t') || '';
   var uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   var msg = document.getElementById('msg');
-  var manual = document.getElementById('manual');
+  var open = document.getElementById('open');
   if (!uuidRe.test(t)) {
     msg.textContent = 'リンクが正しくありません。';
-    manual.style.display = 'none';
+    open.style.display = 'none';
     return;
   }
   var dest = 'hatch://thread/' + t;
-  manual.href = dest;
-  setTimeout(function () { location.href = dest; }, 600);
+  open.href = dest;
+  // まず即時の自動遷移を試す。効かない環境では下のボタンのタップで開く。
+  try { location.replace(dest); } catch (e) { /* noop */ }
+  msg.textContent = '自動で移動しない場合は、下のボタンを押してください。';
 })();
 </script>
 </body>
