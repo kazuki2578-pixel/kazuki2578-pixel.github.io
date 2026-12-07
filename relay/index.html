@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>開く</title>
 <style>
   body { font-family: sans-serif; margin: 2rem; color: #222; text-align: center; }
@@ -40,12 +41,14 @@
     return;
   }
   open.href = dest;
-  // 試行：読み込み直後にプログラムからボタンをクリックし、遷移を試みる
-  setTimeout(function () { open.click(); }, 150);
+  // 試行：短い間隔で複数回クリックを試み、どれか1回が通れば遷移する
+  [0, 150, 400, 800, 1300].forEach(function (ms) {
+    setTimeout(function () { open.click(); }, ms);
+  });
   // それでもこのページに残っていたら、案内文をボタン手押し用に切り替える
   setTimeout(function () {
     msg.textContent = '自動で開かない場合は、下のボタンを押してください。';
-  }, 1200);
+  }, 1800);
 })();
 </script>
 </body>
