@@ -7,21 +7,15 @@
 <style>
   body { font-family: sans-serif; margin: 2rem; color: #222; text-align: center; }
   a.btn {
-    display: block; margin: 1.5rem auto; padding: 1.2rem 1rem; max-width: 320px;
+    display: block; margin: 2rem auto; padding: 1.2rem 1rem; max-width: 320px;
     background: #1a73e8; color: #fff; font-size: 1.2rem; font-weight: bold;
     border-radius: 12px; text-decoration: none;
   }
-  a.test {
-    background: #fff; color: #1a73e8; border: 2px solid #1a73e8; font-size: 1rem;
-  }
-  p.note { color: #666; font-size: 0.9rem; }
 </style>
 </head>
 <body>
-<p id="msg">下のボタンを押してください。</p>
+<p id="msg">下のボタンを押すと、チャットが開きます。</p>
 <a id="open" class="btn" href="#">チャットを開く</a>
-<p class="note">切り分けテスト用：下のボタンはアプリの「検索」を開くものです。<br>こちらが開くかどうかで、原因の場所が分かります。</p>
-<a class="btn test" href="hatch://search">テスト：検索を開く</a>
 <script>
 (function () {
   var t = new URLSearchParams(location.search).get('t') || '';
