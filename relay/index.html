@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-cache">
 <title>開く</title>
 <style>
   body { font-family: sans-serif; margin: 2rem; color: #222; text-align: center; }
@@ -15,7 +14,7 @@
 </style>
 </head>
 <body>
-<p id="msg">開いています…</p>
+<p id="msg">下のボタンを押すと開きます。</p>
 <a id="open" class="btn" href="#">開く</a>
 <script>
 (function () {
@@ -26,29 +25,18 @@
   var slugRe = /^[a-z0-9][a-z0-9-]*$/i;
   var msg = document.getElementById('msg');
   var open = document.getElementById('open');
-  var dest = null;
   if (uuidRe.test(t)) {
-    msg.textContent = 'チャットを開いています…';
+    msg.textContent = '下のボタンを押すと、チャットが開きます。';
     open.textContent = 'チャットを開く';
-    dest = 'hatch://thread/' + t;
+    open.href = 'hatch://thread/' + t;
   } else if (slugRe.test(s) || uuidRe.test(s)) {
-    msg.textContent = 'スペースを開いています…';
+    msg.textContent = '下のボタンを押すと、スペースが開きます。';
     open.textContent = 'スペースを開く';
-    dest = 'hatch://s/' + s;
+    open.href = 'hatch://s/' + s;
   } else {
     msg.textContent = 'リンクが正しくありません。';
     open.style.display = 'none';
-    return;
   }
-  open.href = dest;
-  // 試行：短い間隔で複数回クリックを試み、どれか1回が通れば遷移する
-  [0, 150, 400, 800, 1300].forEach(function (ms) {
-    setTimeout(function () { open.click(); }, ms);
-  });
-  // それでもこのページに残っていたら、案内文をボタン手押し用に切り替える
-  setTimeout(function () {
-    msg.textContent = '自動で開かない場合は、下のボタンを押してください。';
-  }, 1800);
 })();
 </script>
 </body>
