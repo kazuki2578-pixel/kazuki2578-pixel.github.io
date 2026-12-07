@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>チャットを開く</title>
+<title>開く</title>
 <style>
   body { font-family: sans-serif; margin: 2rem; color: #222; text-align: center; }
   a.btn {
@@ -14,20 +14,29 @@
 </style>
 </head>
 <body>
-<p id="msg">下のボタンを押すと、チャットが開きます。</p>
-<a id="open" class="btn" href="#">チャットを開く</a>
+<p id="msg">下のボタンを押すと開きます。</p>
+<a id="open" class="btn" href="#">開く</a>
 <script>
 (function () {
-  var t = new URLSearchParams(location.search).get('t') || '';
+  var params = new URLSearchParams(location.search);
+  var t = params.get('t') || '';
+  var s = params.get('s') || '';
   var uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  var slugRe = /^[a-z0-9][a-z0-9-]*$/i;
   var msg = document.getElementById('msg');
   var open = document.getElementById('open');
-  if (!uuidRe.test(t)) {
+  if (uuidRe.test(t)) {
+    msg.textContent = '下のボタンを押すと、チャットが開きます。';
+    open.textContent = 'チャットを開く';
+    open.href = 'hatch://thread/' + t;
+  } else if (slugRe.test(s) || uuidRe.test(s)) {
+    msg.textContent = '下のボタンを押すと、スペースが開きます。';
+    open.textContent = 'スペースを開く';
+    open.href = 'hatch://s/' + s;
+  } else {
     msg.textContent = 'リンクが正しくありません。';
     open.style.display = 'none';
-    return;
   }
-  open.href = 'hatch://thread/' + t;
 })();
 </script>
 </body>
